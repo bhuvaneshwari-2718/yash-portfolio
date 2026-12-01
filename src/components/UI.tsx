@@ -31,9 +31,10 @@ export function CountUp({ value, format }: { value: number; format: (value: numb
 
 const icons = [TrendingUp, Users, Database, Gauge]
 const featured = [0, 1, 4, 5]
-const volumes = projects[0].metrics.filter(metric => metric.scale === 'count').reverse()
+const volumes = projects[0].metrics.filter(metric => metric.scale === 'count').sort((a, b) => b.value - a.value)
 export function Dashboard() {
-  return <motion.div className="dashboard" initial={{ opacity: 0 }} animate={{ opacity: 1 }} aria-label="Revenue intelligence dashboard preview">
+  const reduced = useReducedMotion()
+  return <motion.div className="dashboard" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} aria-label="Revenue intelligence dashboard preview">
     <div className="dashboard-top"><div className="dashboard-mark"><BarChart3 size={19}/></div><div><strong>Revenue Intelligence</strong><small>SaaS performance overview</small></div><span className="period"><i/> DEC 2025</span></div>
     <div className="dash-metrics">{featured.map((index, i) => {
       const metric = projects[0].metrics[index]
