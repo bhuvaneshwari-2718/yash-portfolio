@@ -33,7 +33,7 @@ npm run preview
 
 ## Deploy on Vercel
 
-1. Import [yash-the-ranger/yash-portfolio](https://github.com/yash-the-ranger/yash-portfolio) in Vercel after the source is pushed to GitHub. Select the Vite preset and use `main` as the production branch.
+1. Import [bhuvaneshwari-2718/yash-portfolio](https://github.com/bhuvaneshwari-2718/yash-portfolio) in Vercel after the source is pushed to GitHub. Select the Vite preset and use `main` as the production branch.
 2. Select Node.js 24, `npm ci` for installation, `npm run build` for the build and `dist` as the output directory. The checked-in Vercel configuration enables clean URLs for direct case-study links.
 3. Set `YR_SITE_URL` to the final HTTPS origin, such as `https://your-portfolio.example`. The build uses this value for canonical URLs, the sitemap, robots metadata and social-card URLs.
 4. Before promoting to production, verify the homepage and all four direct project URLs in the preview deployment. The build emits a separate HTML file for each case study, and Vercel clean URLs serve those files without the `.html` extension. React Router handles in-app navigation.
